@@ -1,0 +1,47 @@
+#Ejercicio 1: codigo erroneo
+##!/bin/bash
+#a = "BRAF" 
+#b = expresion_genica.tsv 
+
+#grep $a $b > resultados.txt 
+
+#c = $(wc -l < resultados.txt) 
+
+#echo 'Gen analizado: $a' 
+#echo "Coincidencias encontradas: " $c
+
+#echo Análisis finalizado > informe expresión.txt
+
+#Errores identificados en el codigo original:
+#1. a = "BRAF"  en Bash no puede haber espacios alrededor de "=" al crear una variable (igual con b y con c)
+#2 Nombres a, b c poco descriptivos (no indican que guardan)
+#3. El gen y el archivo están escritos dentro del código: el script no está generalizado y no se puede reutilizar con otros datos.
+# grep $a $b: las variables van sin comillas.
+#5 echo 'Gen analizado $a' con comillas simples no se cambia $a por su valor y en pantalla sale $a en vez de "BRAF". Hay que usar comillas dobles
+#6. echo "Coincidencias encontradas: " $c: la variable se queda fuera de las comillas.
+#7. > informe expresion.txt: el espacio entre el nombre y >hace que se cree un archivo llamado "informe"
+#8. echo Analisis finalizado: el texto va sin comillas
+#9. No hay ningún comentario que explique el código.
+
+#-----------------------------------------------------------------------------------------------------------
+
+#Codigo corregido
+#!/bin/bash
+
+#No puede haber espacios al definir una variable y generalizamos el codigo a su vez
+gen="$1"
+archivo="$2"
+resultados="resultados_gen.txt"
+informe="informe_expresion.txt"
+
+#Buscamos el gen y las coincidencias las recogemos en un archivo (podemos añadir grep -w para buscar solo la palabra exacta)
+grep "$gen" "$archivo" > resultados_gen.txt
+
+#Agrupamos las coincidencias en una variable definida y generalizada
+num_coincidencias=$(wc -l < "$salida")
+
+#Mostramos por pantalla el gen analizado y el numero de coincidencias
+echo "Gen analizado: ${gen}" > "$informe"
+echo "Archivo analizado: ${archivo}" >> "$informe"
+echo "Coincidencias encontradas: ${num_coincidencias}" >> "$informe"
+echo "Analisis finalizado" >> "$informe" 
